@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Youth Contribution Portal</title>
+  <link rel="shortcut icon" href="OIP-removebg-preview.png" type="image/x-icon">
+  <!-- Google Fonts Lexend -->
+  <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Lexend', sans-serif;
+      background-color: #fcf99c;
+      color: #4b3f2f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      width: 100%;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    header img {
+      height: 60px;
+      width: 60px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 2px solid #fff8e7;
+    }
+
+    header h1 {
+      font-size: 24px;
+      text-align: center;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      justify-content: center;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #memberName {
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #fff8e7;
+      border-radius: 8px;
+      width: 250px;
+      background-color: #fff8e7;
+    }
+
+    #viewButton {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #fff8e7;
+      color: #4b3f2f;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    #viewButton:hover {
+      background-color: #f9f581;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 15px;
+      background-color: #f5deb3;
+      font-size: 14px;
+      color: #4b3f2f;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        flex-direction: column;
+        width: 80%;
+      }
+      #memberName, #viewButton {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with logo and church name -->
+  <header>
+    <img src="OIP-removebg-preview.png" alt="Church Logo">
+    <h1>CACYOF GATE OF HEAVEN CENTER</h1>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <h2 style="margin-bottom:20px;">Enter your full name to view your contribution card</h2>
+    <div class="container">
+      <input type="text" id="memberName" placeholder="Your full name">
+      <button id="viewButton" onclick="goToCard()">View Your Card</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © CACYOF GATE OF HEAVEN CENTER 2025
+  </footer>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbztq4ROjAP322zVJcQzkV3HpW7NVcufDlaepuEm0Q6eSi6T17Hc2uxt2puDhBOWX-KCJA/exec";
+
+    function goToCard() {
+      var name = document.getElementById("memberName").value.trim();
+      if(name === "") {
+        alert("Please enter your name.");
+        return;
+      }
+      var url = WEB_APP_URL + "?name=" + encodeURIComponent(name);
+      window.location.href = url;
+    }
+
+    // Focus input on page load
+    document.getElementById("memberName").focus();
+
+    // Press Enter to submit
+    document.getElementById("memberName").addEventListener("keypress", function(e) {
+      if(e.key === "Enter") {
+        goToCard();
+      }
+    });
+  </script>
+
+</body>
+</html>
